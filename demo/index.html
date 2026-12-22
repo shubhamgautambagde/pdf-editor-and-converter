@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PageCraft PDF — PDF Editor &amp; Converter | Live Demo</title><meta name="description" content="Convert images and text to real PDFs in your browser, manage a private PDF library, preview, rename and download. Interactive demo of the PHP + MySQL app.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c1917;background:#faf7f2;line-height:1.55}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+nav{position:sticky;top:0;z-index:50;background:rgba(28,10,10,.86);backdrop-filter:blur(14px);color:#fff}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-weight:900;font-size:1.25rem;text-decoration:none}.logo span{color:#fca5a5}
+.links{display:flex;gap:22px}.links a{text-decoration:none;font-weight:600;opacity:.92}.burger{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.hero{background:radial-gradient(800px 420px at 85% 0%,#dc262655,transparent),linear-gradient(135deg,#2a0a0a,#7f1d1d 55%,#b91c1c);color:#fff;padding:72px 0 64px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:#fecaca}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.05;margin:.35em 0}.lead{font-size:1.13rem;max-width:720px;color:#fee2e2}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:12px 20px;font-weight:800;font-size:.98rem;text-decoration:none;background:#dc2626;color:#fff;box-shadow:0 8px 24px #dc262640;transition:.15s}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff55;box-shadow:none}.btn.light{background:#fff;color:#7f1d1d}.btn.small{padding:8px 14px;font-size:.88rem}.btn.alt{background:#fff;color:#b91c1c;border:1.5px solid #fecaca;box-shadow:none}.btn.danger{background:#991b1b}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}.stat b{font-size:1.5rem;display:block}.stat span{color:#fecaca;font-size:.88rem}
+section{padding:56px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:.2em 0 .4em}.sub{color:#57534e;max-width:760px}
+.card{background:#fff;border:1px solid #e7e0d6;border-radius:18px;padding:24px;box-shadow:0 10px 30px #7f1d1d0d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+label{font-weight:700;font-size:.9rem;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #ddd3c4;border-radius:11px;font:inherit;background:#fffdfa}
+textarea{min-height:130px;resize:vertical}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row .btn{flex:0 0 auto}
+.drop{border:2px dashed #f0b4b4;border-radius:16px;padding:26px;text-align:center;background:#fff7f7;cursor:pointer}.drop.over{background:#fee2e2}
+.thumbs{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.thumb{width:118px;background:#fff;border:1px solid #eee;border-radius:12px;padding:8px;text-align:center;font-size:.75rem}
+.thumb img{width:100%;height:78px;object-fit:cover;border-radius:8px}.thumb button{border:0;background:#fee2e2;border-radius:7px;padding:3px 8px;cursor:pointer;font-weight:700;margin:2px}
+.badge{display:inline-block;background:#fee2e2;color:#991b1b;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.badge.sim{background:#fef3c7;color:#92400e}.muted{color:#78716c;font-size:.92rem}.ok{color:#15803d;font-weight:700}.err{color:#b91c1c;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #efe7da;vertical-align:top}
+.price{font-size:2rem;font-weight:900}.price small{font-size:.9rem;color:#78716c}
+details{background:#fff;border:1px solid #e7e0d6;border-radius:14px;padding:16px 20px;margin:10px 0}summary{font-weight:800;cursor:pointer}
+iframe.preview{width:100%;height:460px;border:1px solid #e7e0d6;border-radius:14px;background:#fff}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:#1c1917;color:#fff;padding:13px 22px;border-radius:13px;font-weight:700;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}footer{background:#1c0a0a;color:#fecaca;padding:38px 0}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}.links{display:none;position:absolute;top:58px;right:18px;background:#2a0a0a;flex-direction:column;padding:16px;border-radius:14px}.links.open{display:flex}.burger{display:block}}
+</style></head><body>
+<nav><div class="wrap navin"><a class="logo" href="#top">Page<span>Craft</span> PDF</a>
+<div class="links" id="navLinks"><a href="#convert">Converter</a><a href="#library">Library</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<button class="burger" id="burger" aria-label="Menu">☰</button></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<p class="eyebrow">PDF Editor &amp; Converter · Live browser demo</p>
+<h1>Turn images and text into real PDFs — right here.</h1>
+<p class="lead">This demo builds genuine PDF files in your browser: multi-page image PDFs, paginated text PDFs, and a private library with preview, file info, rename, download and expiry. The full PHP + MySQL app stores everything privately on your own server.</p>
+<div class="row" style="justify-content:flex-start"><a class="btn light" href="#convert">Start converting</a><a class="btn ghost" href="#library">Open the library</a></div>
+<div class="stats"><div class="stat"><b>2</b><span>real converters</span></div><div class="stat"><b>100%</b><span>client-side demo</span></div><div class="stat"><b>₹0</b><span>free plan</span></div><div class="stat"><b>0</b><span>uploads leave your device</span></div></div>
+</div></header>
+
+<section id="convert"><div class="wrap">
+<span class="badge">Working demo</span><h2>Convert to PDF</h2>
+<p class="sub">Files are processed locally in this page. Generated PDFs are added to your library below and can be downloaded immediately.</p>
+<div class="grid2">
+<div class="card"><h3>🖼️ Image to PDF</h3>
+<div class="drop" id="imgDrop">Drag &amp; drop images here, or click to choose<br><span class="muted">JPEG, PNG, WebP, GIF — whatever your browser can decode</span></div>
+<input type="file" id="imgInput" accept="image/*" multiple hidden>
+<div class="thumbs" id="thumbs"></div>
+<div class="row"><div><label for="pageSize">Page size</label><select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit to image</option></select></div>
+<div><label for="orient">Orientation</label><select id="orient"><option value="auto">Auto</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+<div><label for="margin">Margin (pt)</label><input id="margin" type="number" value="36" min="0" max="200"></div></div>
+<label for="quality">JPEG quality: <span id="qVal">85</span>%</label><input id="quality" type="range" min="30" max="100" value="85">
+<div class="row" style="margin-top:14px"><button class="btn" id="makeImgPdf">Create PDF</button><button class="btn alt" id="sampleImg">Add sample images</button><button class="btn alt" id="clearImgs">Clear</button></div>
+<p id="imgStatus" class="muted"></p></div>
+
+<div class="card"><h3>📝 Text to PDF</h3>
+<label for="docTitle">Document title</label><input id="docTitle" value="My Document">
+<label for="docText">Text</label><textarea id="docText">Welcome to PageCraft PDF.
+
+This PDF was generated entirely in your browser by the live demo. The full PHP application does the same job on your server with a pure-PHP PDF writer — no external engine, no Composer packages.
+
+Try editing this text, changing the font size, and creating the PDF again. Long text is wrapped and paginated automatically.</textarea>
+<div class="row"><div><label for="fontSize">Font size (pt)</label><input id="fontSize" type="number" value="12" min="8" max="28"></div>
+<div><label for="textPage">Page size</label><select id="textPage"><option value="a4">A4</option><option value="letter">Letter</option></select></div></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="makeTextPdf">Create PDF</button><button class="btn alt" id="sampleText">Load sample text</button></div>
+<p id="textStatus" class="muted">Latin-1 text is supported; other characters are transliterated where possible and the dropped count is reported — exactly like the full app.</p></div>
+</div></div></section>
+
+<section id="library" style="background:#fff"><div class="wrap">
+<span class="badge">Private library</span><h2>Your PDF library</h2>
+<p class="sub">Upload existing PDFs or find the ones you generated. Preview, inspect, rename, download, set expiry and delete. <span class="badge sim">Demo note</span> Metadata is saved in your browser; file bytes live in this tab's memory, so re-upload after a reload. The full app stores files privately on the server.</p>
+<div class="card">
+<div class="row"><div class="drop" id="pdfDrop" style="flex:2">Drag &amp; drop PDF files here, or click to choose</div>
+<div><label for="expiryDays">Expiry (days)</label><input id="expiryDays" type="number" value="30" min="1" max="365"></div></div>
+<input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden>
+<div class="row" style="margin:14px 0"><button class="btn alt" id="samplePdf">Create a sample PDF</button><button class="btn alt" id="cleanup">Run expiry cleanup (cron simulation)</button><button class="btn alt" id="exportHistory">Export history (CSV)</button></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Size</th><th>Pages*</th><th>Source</th><th>Expires</th><th>Actions</th></tr></thead><tbody id="libBody"></tbody></table></div>
+<p class="muted">*Page count is a structural estimate, as in the full app. Select “Info” for SHA-256, metadata title and encryption notice.</p>
+<div id="infoBox"></div>
+<iframe class="preview" id="preview" title="PDF preview" hidden></iframe>
+<h3>History</h3><ul id="history" class="muted"></ul>
+</div></div></section>
+
+<section id="features"><div class="wrap"><span class="badge">Full app</span><h2>What the full PHP app adds</h2>
+<div class="grid3">
+<div class="card"><h3>🔐 Accounts &amp; privacy</h3><p>Register/login with hashed passwords, session regeneration, login rate limits, CSRF on every form, and an ownership check on every document. Files sit outside the public folder under random names.</p></div>
+<div class="card"><h3>👑 Admin panel</h3><p>The first registered user becomes admin: enable/disable users, view stats and read the audit log.</p></div>
+<div class="card"><h3>⏰ Expiry &amp; cron</h3><p>Configurable document expiry with a cron cleanup script, guest page/size limits and hourly rate limits.</p></div>
+<div class="card"><h3>🚫 Honest limits</h3><p>Merge/split, PDF-to-Word, OCR, text editing, annotation, signing and PDF compression are <strong>not</strong> in this build — they need an owner-integrated PDF engine, and the app says so instead of faking them.</p></div>
+<div class="card"><h3>📧 Not connected</h3><p>Email (including password-reset mail) and payments are not connected. Reset links appear on-screen in demo mode only, clearly labeled.</p></div>
+<div class="card"><h3>🛠️ Zero dependencies</h3><p>Core PHP 8 + MySQL, no framework, no Composer, no CDN. A SQLite demo mode runs with zero configuration.</p></div>
+</div></div></section>
+
+<section id="pricing" style="background:#fff"><div class="wrap"><span class="badge">Sample pricing</span><h2>Simple pricing in ₹</h2>
+<p class="sub">Sample prices — the owner sets real prices. No payment gateway is connected in this build, so plan buttons explain that instead of taking money.</p>
+<div class="grid3" id="plans"></div></div></section>
+
+<section id="faq"><div class="wrap"><h2>Frequently asked questions</h2>
+<details><summary>Are the PDFs in this demo real?</summary><p>Yes. The demo writes a valid PDF structure with a correct cross-reference table, embedding your images as JPEG streams and your text with the Helvetica core font. Open the downloaded file in any PDF reader.</p></details>
+<details><summary>Can it merge or edit existing PDFs?</summary><p>Not in this build. Merge/split, OCR, PDF-to-Word and text editing need an owner-integrated PDF engine; the app labels them as unavailable rather than pretending.</p></details>
+<details><summary>Where are my files stored?</summary><p>In this demo, only in your browser. In the full app, in private server storage outside the public folder, served only through an owner-checked download route.</p></details>
+<details><summary>How do I install the full app?</summary><p>Point your domain at the <code>public/</code> folder, open <code>install.php</code>, enter your MySQL details, register the first account (it becomes admin), then delete the installer. See the README for details.</p></details>
+</div></section>
+
+<footer><div class="wrap"><strong>PageCraft PDF</strong> — PDF Editor &amp; Converter · Built by Shubham Bagde · Demo data stays in your browser.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3400)}
+$("burger").onclick=()=>$("navLinks").classList.toggle("open");
+const fmtBytes=n=>{for(const u of["B","KB","MB","GB"]){if(n<1024||u==="GB")return (u==="B"?n:n.toFixed(1))+" "+u;n/=1024}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+
+/* ---------- minimal real PDF writer ---------- */
+function buildPdf(objects){ // objects: array of Uint8Array|string, 1-indexed by position+1
+  const enc=new TextEncoder();let parts=[],offsets=[],pos=0;
+  const push=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);pos+=b.length};
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  objects.forEach((o,i)=>{offsets[i]=pos;push((i+1)+" 0 obj\n");push(o);push("\nendobj\n")});
+  const xref=pos,n=objects.length+1;
+  let x="xref\n0 "+n+"\n0000000000 65535 f \n";
+  for(let i=0;i<objects.length;i++)x+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+  push(x+"trailer\n<< /Size "+n+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"});
+}
+function streamObj(dict,data){const enc=new TextEncoder();const head=enc.encode("<< "+dict+" /Length "+data.length+" >>\nstream\n");const tail=enc.encode("\nendstream");const out=new Uint8Array(head.length+data.length+tail.length);out.set(head);out.set(data,head.length);out.set(tail,head.length+data.length);return out}
+const pdfEsc=s=>s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+function toLatin1(s){let dropped=0;const map={"₹":"Rs.","–":"-","—":"-","‘":"'","’":"'","“":'"',"”":'"',"…":"...","•":"-"};
+  let out="";for(const ch of s.normalize("NFD")){if(/[\u0300-\u036f]/.test(ch))continue;if(map[ch]){out+=map[ch];continue}
+  const c=ch.codePointAt(0);if(c<256)out+=ch;else{dropped++;}}
+  return{text:out,dropped}}
+const PAGE={a4:[595,842],letter:[612,792]};
+
+function textToPdf(title,rawText,fontSize,pageKey){
+  const t=toLatin1(title||"Document"),body=toLatin1(rawText||"");
+  const [W,H]=PAGE[pageKey]||PAGE.a4,margin=54,maxChars=Math.max(20,Math.floor((W-margin*2)/(fontSize*0.5)));
+  const lines=[];for(const para of body.text.split(/\n/)){if(!para.trim()){lines.push("");continue}
+    let cur="";for(const w of para.split(/\s+/)){if((cur+" "+w).trim().length>maxChars){lines.push(cur.trim());cur=w}else cur+=" "+w}if(cur.trim())lines.push(cur.trim())}
+  const lh=fontSize*1.45,perPage=Math.max(5,Math.floor((H-margin*2-40)/lh)),pages=[];
+  for(let i=0;i<lines.length;i+=perPage)pages.push(lines.slice(i,i+perPage));if(!pages.length)pages.push([""]);
+  const objs=[];const pageIds=pages.map((_,i)=>4+i*2),contentIds=pages.map((_,i)=>5+i*2);
+  objs[0]="<< /Type /Catalog /Pages 2 0 R >>";
+  objs[1]="<< /Type /Pages /Kids ["+pageIds.map(id=>id+" 0 R").join(" ")+"] /Count "+pages.length+" >>";
+  objs[2]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  pages.forEach((pl,pi)=>{
+    objs[pageIds[pi]-1]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Contents "+contentIds[pi]+" 0 R /Resources << /Font << /F1 3 0 R >> >> >>";
+    let c="BT /F1 "+(fontSize+6)+" Tf "+margin+" "+(H-margin)+" Td ("+pdfEsc(t.text)+") Tj ET\n";
+    c+="BT /F1 "+fontSize+" Tf "+lh.toFixed(1)+" TL "+margin+" "+(H-margin-44)+" Td ";
+    pl.forEach((ln,i)=>{if(i)c+="T* ";c+="("+pdfEsc(ln)+") Tj "});c+="ET";
+    objs[contentIds[pi]-1]=streamObj("",new TextEncoder().encode(c));
+  });
+  return{blob:buildPdf(objs),pages:pages.length,dropped:t.dropped+body.dropped};
+}
+
+async function imagesToPdf(items,opts){
+  const objs=[];const pageIds=[],contentIds=[],imgIds=[];let next=3;
+  const prepared=[];
+  for(const it of items){
+    const bmp=await createImageBitmap(it.file);
+    const canvas=document.createElement("canvas");canvas.width=bmp.width;canvas.height=bmp.height;
+    const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0);
+    const dataUrl=canvas.toDataURL("image/jpeg",opts.quality);
+    const bin=atob(dataUrl.split(",")[1]);const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    prepared.push({bytes,w:bmp.width,h:bmp.height,name:it.name});
+  }
+  prepared.forEach(()=>{pageIds.push(next++);contentIds.push(next++);imgIds.push(next++)});
+  objs[0]="<< /Type /Catalog /Pages 2 0 R >>";
+  objs[1]="<< /Type /Pages /Kids ["+pageIds.map(id=>id+" 0 R").join(" ")+"] /Count "+prepared.length+" >>";
+  prepared.forEach((p,i)=>{
+    let W,H;if(opts.pageSize==="fit"){const s=Math.min(1,595/Math.max(p.w,1));W=Math.round(p.w*s)||595;H=Math.round(p.h*s)||842}
+    else{[W,H]=PAGE[opts.pageSize]||PAGE.a4;
+      const land=opts.orient==="landscape"||(opts.orient==="auto"&&p.w>p.h);if(land&&W<H)[W,H]=[H,W];if(!land&&W>H)[W,H]=[H,W]}
+    const m=opts.pageSize==="fit"?0:opts.margin,aw=W-m*2,ah=H-m*2,sc=Math.min(aw/p.w,ah/p.h);
+    const dw=(p.w*sc).toFixed(2),dh=(p.h*sc).toFixed(2),x=((W-dw)/2).toFixed(2),y=((H-dh)/2).toFixed(2);
+    objs[pageIds[i]-1]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Contents "+contentIds[i]+" 0 R /Resources << /XObject << /Im"+i+" "+imgIds[i]+" 0 R >> >> >>";
+    objs[contentIds[i]-1]=streamObj("",new TextEncoder().encode("q "+dw+" 0 0 "+dh+" "+x+" "+y+" cm /Im"+i+" Do Q"));
+    objs[imgIds[i]-1]=streamObj("/Type /XObject /Subtype /Image /Width "+p.w+" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode",p.bytes);
+  });
+  return{blob:buildPdf(objs),pages:prepared.length};
+}
+
+/* ---------- library ---------- */
+let lib=[];try{lib=JSON.parse(localStorage.getItem("pagecraft-lib")||"[]")}catch(e){lib=[]}
+const blobs=new Map();let history=[];try{history=JSON.parse(localStorage.getItem("pagecraft-history")||"[]")}catch(e){}
+function saveLib(){localStorage.setItem("pagecraft-lib",JSON.stringify(lib));localStorage.setItem("pagecraft-history",JSON.stringify(history.slice(0,60)))}
+function logHist(msg){history.unshift(new Date().toLocaleString()+" — "+msg);saveLib();renderHistory()}
+function renderHistory(){$("history").innerHTML=history.slice(0,12).map(h=>"<li>"+esc(h)+"</li>").join("")||"<li>No activity yet.</li>"}
+async function sha256(blob){const buf=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function addToLibrary(blob,name,source){
+  const text=await blob.slice(0,Math.min(blob.size,2000000)).text().catch(()=>"");
+  const pages=Math.max(1,(text.match(/\/Type\s*\/Page[^s]/g)||[]).length||1);
+  const titleMatch=text.match(/\/Title\s*\(([^)]*)\)/);
+  const item={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),name,size:blob.size,pages,source,
+    created:Date.now(),expires:Date.now()+Math.max(1,+$("expiryDays").value||30)*864e5,
+    metaTitle:titleMatch?titleMatch[1]:"",encrypted:/\/Encrypt/.test(text),sha:await sha256(blob)};
+  blobs.set(item.id,blob);lib.unshift(item);saveLib();renderLib();logHist("Added "+name+" ("+source+")");return item;
+}
+function renderLib(){
+  $("libBody").innerHTML=lib.length?lib.map(it=>{
+    const has=blobs.has(it.id),expired=it.expires<Date.now();
+    return "<tr><td><strong>"+esc(it.name)+"</strong>"+(has?"":' <span class="badge sim">bytes not in this tab</span>')+(expired?' <span class="badge">expired</span>':"")+"</td>"+
+    "<td>"+fmtBytes(it.size)+"</td><td>"+it.pages+"</td><td>"+esc(it.source)+"</td><td>"+new Date(it.expires).toLocaleDateString()+"</td>"+
+    '<td><button class="btn small alt" data-act="preview" data-id="'+it.id+'">Preview</button> <button class="btn small alt" data-act="info" data-id="'+it.id+'">Info</button> '+
+    '<button class="btn small alt" data-act="rename" data-id="'+it.id+'">Rename</button> <button class="btn small" data-act="download" data-id="'+it.id+'">Download</button> '+
+    '<button class="btn small danger" data-act="delete" data-id="'+it.id+'">Delete</button></td></tr>'}).join("")
+    :'<tr><td colspan="6" class="muted">No PDFs yet — convert something above or create a sample.</td></tr>';
+}
+$("libBody").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]");if(!b)return;
+  const it=lib.find(x=>x.id===b.dataset.id);if(!it)return;const blob=blobs.get(it.id);
+  if(b.dataset.act==="delete"){lib=lib.filter(x=>x.id!==it.id);blobs.delete(it.id);saveLib();renderLib();logHist("Deleted "+it.name);toast("Deleted "+it.name);return}
+  if(b.dataset.act==="rename"){const n=prompt("New name",it.name);if(n&&n.trim()){it.name=n.trim().endsWith(".pdf")?n.trim():n.trim()+".pdf";saveLib();renderLib();logHist("Renamed to "+it.name)}return}
+  if(b.dataset.act==="info"){$("infoBox").innerHTML='<div class="card" style="margin:14px 0"><h3>'+esc(it.name)+'</h3><p>Size: '+fmtBytes(it.size)+' · Pages (estimate): '+it.pages+'<br>Metadata title: '+esc(it.metaTitle||"—")+'<br>SHA-256: <code style="word-break:break-all">'+esc(it.sha||"—")+'</code><br>'+(it.encrypted?'<span class="err">This PDF appears to be encrypted.</span>':"No encryption marker found.")+'<br>Added: '+new Date(it.created).toLocaleString()+" · Expires: "+new Date(it.expires).toLocaleString()+"</p></div>";return}
+  if(!blob){toast("File bytes are not in this tab (demo keeps them in memory). Re-upload the PDF to preview or download.");return}
+  if(b.dataset.act==="preview"){const f=$("preview");f.hidden=false;f.src=URL.createObjectURL(blob);f.scrollIntoView({behavior:"smooth"});logHist("Previewed "+it.name)}
+  if(b.dataset.act==="download"){download(blob,it.name);logHist("Downloaded "+it.name)}
+});
+async function handlePdfFiles(files){
+  for(const f of files){
+    const head=await f.slice(0,5).text();
+    if(head!=="%PDF-"){toast(f.name+" is not a PDF (missing %PDF header) — rejected, like the full app.");continue}
+    await addToLibrary(f,f.name,"Upload");toast("Added "+f.name);
+  }
+}
+const pdfDrop=$("pdfDrop");
+pdfDrop.onclick=()=>$("pdfInput").click();
+$("pdfInput").onchange=e=>handlePdfFiles([...e.target.files]);
+["dragover","dragleave","drop"].forEach(ev=>pdfDrop.addEventListener(ev,e=>{e.preventDefault();pdfDrop.classList.toggle("over",ev==="dragover");if(ev==="drop")handlePdfFiles([...e.dataTransfer.files])}));
+$("samplePdf").onclick=async()=>{const r=textToPdf("Sample Invoice","Sample invoice\n\nItem: Website design\nAmount: Rs. 9,999\n\nGenerated by the PageCraft PDF demo.",12,"a4");await addToLibrary(r.blob,"sample-invoice.pdf","Generated");toast("Sample PDF added to your library")};
+$("cleanup").onclick=()=>{const before=lib.length;lib=lib.filter(it=>{if(it.expires<Date.now()){blobs.delete(it.id);return false}return true});saveLib();renderLib();logHist("Expiry cleanup removed "+(before-lib.length)+" file(s)");toast("Cleanup simulation done: removed "+(before-lib.length)+" expired file(s). The full app runs this via cron.")};
+$("exportHistory").onclick=()=>{const csv="entry\n"+history.map(h=>'"'+h.replace(/"/g,'""')+'"').join("\n");download(new Blob([csv],{type:"text/csv"}),"pagecraft-history.csv");toast("History exported as CSV")};
+
+/* ---------- image tool ---------- */
+let imgQueue=[];
+function renderThumbs(){$("thumbs").innerHTML=imgQueue.map((it,i)=>'<div class="thumb"><img src="'+it.url+'" alt=""><div>'+esc(it.name)+'</div><button data-move="-1" data-i="'+i+'">←</button><button data-move="1" data-i="'+i+'">→</button><button data-del="'+i+'">Remove</button></div>').join("");
+  $("imgStatus").textContent=imgQueue.length?imgQueue.length+" image(s) queued — order top-left to bottom-right becomes page order.":"";}
+$("thumbs").addEventListener("click",e=>{const d=e.target.closest("[data-del]"),m=e.target.closest("[data-move]");
+  if(d){imgQueue.splice(+d.dataset.del,1);renderThumbs()}
+  if(m){const i=+m.dataset.i,j=i+ +m.dataset.move;if(j>=0&&j<imgQueue.length){[imgQueue[i],imgQueue[j]]=[imgQueue[j],imgQueue[i]];renderThumbs()}}});
+function addImages(files){for(const f of files){if(!f.type.startsWith("image/")){toast(f.name+" is not an image — skipped");continue}
+  imgQueue.push({file:f,name:f.name,url:URL.createObjectURL(f)})}renderThumbs()}
+const imgDrop=$("imgDrop");imgDrop.onclick=()=>$("imgInput").click();
+$("imgInput").onchange=e=>addImages([...e.target.files]);
+["dragover","dragleave","drop"].forEach(ev=>imgDrop.addEventListener(ev,e=>{e.preventDefault();imgDrop.classList.toggle("over",ev==="dragover");if(ev==="drop")addImages([...e.dataTransfer.files])}));
+$("quality").oninput=e=>$("qVal").textContent=e.target.value;
+$("clearImgs").onclick=()=>{imgQueue=[];renderThumbs();toast("Queue cleared")};
+$("sampleImg").onclick=async()=>{
+  for(const [label,c1,c2] of [["Sunrise","#f59e0b","#dc2626"],["Ocean","#0ea5e9","#1e3a8a"],["Forest","#22c55e","#14532d"]]){
+    const c=document.createElement("canvas");c.width=900;c.height=600;const x=c.getContext("2d");
+    const g=x.createLinearGradient(0,0,900,600);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,900,600);
+    x.fillStyle="#ffffffcc";x.font="bold 72px system-ui";x.fillText(label,60,320);
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    imgQueue.push({file:new File([blob],label.toLowerCase()+".png",{type:"image/png"}),name:label.toLowerCase()+".png",url:URL.createObjectURL(blob)});
+  }renderThumbs();toast("3 sample images added — now create the PDF")};
+$("makeImgPdf").onclick=async()=>{
+  if(!imgQueue.length){toast("Add at least one image first (or use “Add sample images”).");return}
+  $("imgStatus").textContent="Building PDF…";
+  try{const r=await imagesToPdf(imgQueue,{pageSize:$("pageSize").value,orient:$("orient").value,margin:Math.max(0,+$("margin").value||0),quality:+$("quality").value/100});
+    const item=await addToLibrary(r.blob,"images-"+Date.now()+".pdf","Image to PDF");
+    download(r.blob,item.name);
+    $("imgStatus").innerHTML='<span class="ok">Created a real '+r.pages+'-page PDF ('+fmtBytes(r.blob.size)+')</span> — downloaded and saved to your library.';
+  }catch(err){$("imgStatus").innerHTML='<span class="err">Could not build PDF: '+esc(err.message)+"</span>"}
+};
+
+/* ---------- text tool ---------- */
+$("sampleText").onclick=()=>{$("docTitle").value="Project Proposal";$("docText").value="Project Proposal\n\nWe will design and build a fast, mobile-friendly website for your business.\n\nScope includes a home page, services, gallery, contact form and WhatsApp chat button. Delivery in 7 working days.\n\nInvestment: Rs. 9,999 (one-time). Maintenance: Rs. 999 per month.\n\nThank you for considering us.";toast("Sample text loaded")};
+$("makeTextPdf").onclick=async()=>{
+  const r=textToPdf($("docTitle").value,$("docText").value,Math.min(28,Math.max(8,+$("fontSize").value||12)),$("textPage").value);
+  const name=($("docTitle").value.trim()||"document").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase()+".pdf";
+  await addToLibrary(r.blob,name,"Text to PDF");download(r.blob,name);
+  $("textStatus").innerHTML='<span class="ok">Created '+r.pages+'-page PDF ('+fmtBytes(r.blob.size)+')</span> — downloaded and saved to your library.'+(r.dropped?" "+r.dropped+" character(s) had no Latin-1 equivalent and were dropped (reported, as in the full app).":"");
+};
+
+/* ---------- pricing ---------- */
+const plans=[["Free",0,["Guest image/text to PDF","Up to 20 pages per file","Account history with 30-day expiry"]],
+["Pro",999,["Up to 50 pages per file","Private PDF library","Priority limits (owner to define)"]],
+["Team",2499,["Everything in Pro","Shared workspace (not in this build)","Owner to define seats"]]];
+$("plans").innerHTML=plans.map(([n,p,f],i)=>'<div class="card"'+(i===1?' style="border:2px solid #dc2626"':"")+'>'+(i===1?'<span class="badge">Most popular</span>':"")+"<h3>"+n+'</h3><p class="price">₹'+p.toLocaleString("en-IN")+"<small>/month (sample)</small></p><ul>"+f.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul><button class="btn'+(i?"":" alt")+'" data-plan="'+n+'">'+(p?"Choose "+n:"Start free")+"</button></div>").join("");
+$("plans").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;
+  toast(b.dataset.plan==="Free"?"The free converter above is fully working — no signup needed in this demo.":"Payments are not connected in this build (honest simulation): an admin assigns the "+b.dataset.plan+" plan manually until the owner connects a gateway.")});
+
+renderLib();renderHistory();
+</script></body></html>
